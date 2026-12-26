@@ -1,74 +1,69 @@
-# Neighborhood Change, Rising Rents, and Residential Mobility: Evidence from New York City
+# Neighborhood Change, Rising Rents, and Residential Mobility
+### Evidence from New York City · 2010–2019
 
-## What neighborhood change means in this study
+**Where did rents grow fastest, and did those neighborhoods also have more recent movers?** Across 1,934 matched census tracts, a 10-percentage-point increase in real rent growth was associated with a **0.16 percentage point higher mobility rate** after adjustment. The data show where recent movers live, but cannot identify households displaced by rising rents.
 
-The study measures changes in the physical housing stock, vacancy, tenure, building form, educational composition and real household income. These are explicit predictors and descriptive classification dimensions, rather than treating neighborhood change as a title alone. It does not identify an urban renewal intervention.
+[Tract data](tracts.csv) · [Six regression models](all_urban_change_models.csv) · [Analysis](analysis.py) · [Figure code](figures.py)
 
-## Data and additions
+## 1. How much did rents change?
 
-The sample compares 2010–2014 and 2015–2019 ACS five-year estimates on 2010 tract boundaries across all five boroughs. The analysis uses aggregate tract data.
+![Brooklyn and Manhattan had median real rent growth above 10%, compared with 2.12% in Staten Island.](figures/boroughs.svg)
 
-The extension merges those data into all 1,934 retained baseline tracts, giving 3,868 tract-period observations and no additional complete-case attrition. The baseline already excludes censored rent medians and adjusts end-year dollars using national CPI-U.
+The median tract saw **8.58%** real rent growth. The borough figures summarize the distribution of tract growth rates. Each label includes the number of retained tracts. These figures do not estimate the rent change experienced by a typical renter.
 
-## Six change indicators
+## 2. Who lived in the faster-growing neighborhoods?
 
-| Indicator | Definition |
+![Average mobility rises from 7.44% in the lowest rent-growth quintile to 10.10% in the highest.](figures/quintiles.svg)
+
+The gap between the highest and lowest fifths was **2.66 percentage points**. This comparison mixes neighborhoods with different starting rents, incomes, tenure patterns and populations. It also compares groups, whereas the regression below uses a fixed 10-point difference in growth.
+
+The first regression asks which changes accompanied rising rents. All six indicators enter together. The table scales each estimate to a ten-point difference in the corresponding indicator.
+
+| Neighborhood change | Difference in real rent growth (pp) | 95% interval | p |
+|---|---:|---:|---:|
+| Housing stock growth | -0.33 | -2.03 to +1.38 | 0.708 |
+| Vacancy share | +2.24 | -0.53 to +5.01 | 0.114 |
+| Renter share | +1.70 | +0.57 to +2.83 | 0.003 |
+| Share of units in 20+ unit buildings | -1.88 | -3.22 to -0.53 | 0.006 |
+| College-educated share of adults aged 25+ | +2.39 | +1.10 to +3.68 | <0.001 |
+| Real household income growth | +2.70 | +1.99 to +3.42 | <0.001 |
+
+For example, a tract where the college-educated share rose by 12 points instead of 2 had **2.39 points higher predicted rent growth**, holding the remaining covariates fixed. Changes in housing stock and vacancy had wider intervals spanning zero.
+
+## 3. How sensitive is the mobility estimate?
+
+![All three adjusted mobility estimates are positive, ranging from 0.155 to 0.187 percentage points.](figures/robustness.svg)
+
+| Specification | Tracts | Mobility difference (pp) | 95% interval | p |
+|---|---:|---:|---:|---:|
+| Equal weight per tract | 1,934 | 0.160 | 0.090–0.231 | <0.001 |
+| Trimmed tails | 1,822 | 0.187 | 0.047–0.328 | 0.009 |
+| Baseline population weights | 1,934 | 0.155 | 0.069–0.241 | <0.001 |
+
+Trimming removes tracts outside the 1st–99th percentile range on any of housing stock growth, real rent growth or real income growth. The direction persists, although trimming reduces precision.
+
+## Data and estimation
+
+The [ACS five-year estimates](https://www.census.gov/programs-surveys/acs/data.html) cover 2010–14 and 2015–19. Matching by tract GEOID gives 3,868 tract-period records. The published extract has **one row per tract** with both periods summarized. The sample excludes censored median rents. Dollar growth uses 100 × (later median / earlier median × 236.736 / 255.657 − 1), based on national [CPI-U](https://www.bls.gov/cpi/).
+
+| Input | Construction |
 |---|---|
-| Housing stock growth | 100 × (B25002_001E_later / B25002_001E_baseline − 1) |
-| Vacancy-rate change | Later minus baseline of 100 × B25002_003E / B25002_001E |
-| Renter-share change | Later minus baseline of 100 × B25003_003E / B25003_001E |
-| Large-building-share change | Later minus baseline of 100 × (B25024_008E + B25024_009E) / B25024_001E; housing units in structures containing 20+ units |
-| College-share change | Later minus baseline share of population age 25+ with bachelor degree or higher |
-| Real income growth | 100 × [(later median household income / baseline median) / CPI ratio − 1] |
+| Gross rent and household income | ACS B25064 and B19013, inflation-adjusted growth |
+| Mobility | 100 × (1 − same-house residents / residents age 1+), B07003, later period |
+| Housing structure | B25002 total units and vacancy, B25024 units in buildings with 20+ units |
+| Tenure and education | B25003 renter share of occupied units, B15003 bachelor's degree or higher |
+| Demographics | B01003 population, B01001 share age 65+ |
 
-Changes in shares are measured in percentage points. Housing and income growth are percent changes. Large-building share measures housing-unit composition, not building height, land-use density, or new construction directly.
+**Rent model.** Regress real rent growth on the six changes, baseline log rent and the common controls. **Mobility model.** Regress later mobility on real rent growth, the six changes and common controls. Both use borough fixed effects, baseline mobility, renter share, log income, college share, log population and age 65+ share. Adjusted here means conditional on those variables. The full models explain 24.2% and 43.1% of sample variance respectively.
 
-## Main findings
+The HC3 standard errors allow unequal error variance across tracts. They do not capture spatial dependence or ACS sampling uncertainty. Selective migration can change both rents and neighborhood composition. The estimates cannot establish causation.
 
-| Model | Predictor | Coefficient per 1 pp | HC3 p value | N |
-|---|---|---:|---:|---:|
-| rent_change_full | education_change | 0.238588 | 0.000290371 | 1934 |
-| rent_change_full | real_income_growth | 0.270437 | 9.70249e-14 | 1934 |
-| rent_change_full | renter_share_change | 0.170071 | 0.0032824 | 1934 |
-| rent_change_full | large_building_change | -0.187660 | 0.00625355 | 1934 |
-| rent_change_full | housing_growth | -0.032615 | 0.707937 | 1934 |
-| rent_change_full | vacancy_change | 0.223869 | 0.113531 | 1934 |
-| mobility_full | real_rent_growth | 0.016045 | 7.40597e-06 | 1934 |
-| mobility_full | education_change | 0.091478 | 2.66022e-08 | 1934 |
-| mobility_full | renter_share_change | 0.103581 | 1.86543e-10 | 1934 |
+## Reproduce from the published extract
 
-In the rent-growth model, a 10-pp larger increase in college share is associated with 2.39-pp greater real rent growth, and 10-pp greater real household-income growth is associated with 2.70-pp greater real rent growth. Housing-stock growth and vacancy-rate change do not show statistically clear independent associations. Thus, the results emphasize socioeconomic and tenure changes rather than claiming that building more housing or a renewal project raises rents.
+Run from the repository root with Python 3. The scripts regenerate the six model tables, combined results and three figures. The extract starts after ACS cleaning.
 
-In the mobility model, a 10-pp larger real rent increase is associated with 0.160-pp higher residential mobility. This estimate is 0.187 pp after trimming and 0.155 pp with baseline population weights. It supersedes the baseline-only 0.210-pp figure for the expanded specification. Both are associations, not causal effects. College share and renter-share changes are also positively associated with mobility in the full model.
-
-All six change variables are jointly significant in the rent model (HC3 Wald chi-square test p < .001) and mobility model (p < .001). This is a joint association test and does not establish a particular causal pathway or a claim that every change variable is significant.
-
-## Specifications and robustness
-
-Real rent growth = six concurrent change indicators + baseline mobility + baseline renter share + log baseline income + baseline college share + log baseline population + baseline age 65+ share + log baseline median rent + four borough indicators.
-
-Later-period mobility = real rent growth + six concurrent change indicators + baseline mobility + baseline renter share + log baseline income + baseline college share + log baseline population + baseline age 65+ share + four borough indicators.
-
-The extension fits six models: two full-sample specifications, two trimmed specifications, and two population-weighted specifications. Trimming jointly restricts housing growth, real rent growth and real income growth to each variable’s 1st–99th percentile range, leaving 1,822 tracts. Population weighting uses baseline population. HC3 covariance and asymptotic normal inference are used throughout. Coefficients are independently checked against numpy.linalg.lstsq; all coefficients and joint tests are reported in the CSV/JSON outputs.
-
-College-share associations with rent growth remain positive and significant under trimming (1.14-pp rent growth per 10-pp college-share increase, p = .024) and population weighting (1.48 pp, p = .014). The size changes across specifications. No multiple-testing adjustment or spatial standard-error correction is applied.
-
-## Four descriptive neighborhood types
-
-Each tract is categorized by above/below the sample median housing growth and above/below the sample median college-share change. These are transparent, relative descriptive categories; they are not official planning districts or a validated gentrification classification. Neither rent growth nor mobility is used to construct the categories. Income change is reported for each category but is not a classification input.
-
-Cutoffs: housing growth 1.772%; college-share change 3.265 pp. Category statistics are unweighted means. Group contrasts are descriptive rather than adjusted causal effects.
-
-## Interpretation limits
-
-- ACS mobility is the share of current residents age 1+ who changed homes within the preceding year; it includes within-tract moves. It does not measure former residents leaving the neighborhood, eviction, or involuntary displacement.
-- The change indicators and outcomes are measured over the same two periods. Reverse causality and common shocks are possible. Models are not difference-in-differences, do not identify an urban renewal treatment, and include borough rather than tract fixed effects.
-- Contemporary socioeconomic variables can be mediators or jointly determined outcomes. The full mobility model estimates conditional associations, not a total causal rent effect.
-- Controls for baseline rent and baseline socioeconomic levels reduce compositional differences but do not resolve regression-to-the-mean or measurement error in changes.
-- Census housing-unit and vacancy estimates contain sampling error; they are not counts of construction permits, demolitions, zoning changes, or land redevelopment.
-- Baseline rent censoring excludes some expensive neighborhoods. CPI-U is a national deflator. Published ACS sampling-error margins and spatial dependence are not modeled.
-
-## Reproduce
-Run `python -m pip install numpy pandas scipy` followed by `python analysis.py`. The script estimates six borough fixed-effects regressions from [tracts.csv](tracts.csv), one row per matched tract. See [all model results](all_urban_change_models.csv). The public data extract contains the regression inputs. It excludes the raw Census downloads.
-
-Source: [American Community Survey five-year estimates](https://www.census.gov/programs-surveys/acs/data.html). Median rents and incomes use a national CPI-U adjustment of 255.657 / 236.736. Mobility is the percentage of residents aged one or older who lived elsewhere one year earlier. It does not track former residents who moved out.
+```bash
+python -m pip install numpy pandas scipy matplotlib
+python analysis.py
+python figures.py
+```
