@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="474" viewBox="0 0 1080 474" role="img"><title>Rent growth varied widely within boroughs</title>
-<rect x="0" y="0" width="1080" height="474" fill="#FBF7ED"/>
-<text x="42" y="42" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="16" fill="#AA3526">FIG. 01     /     NEW YORK CITY</text>
-<path d="M337 36L1038 36" stroke="#DED5CA" stroke-width="1"/>
-<text x="40" y="97" text-anchor="start" font-family="Georgia,DejaVu Serif,serif" font-weight="400" font-size="36" fill="#291D2C">Rent growth varied widely within boroughs</text>
-<text x="42" y="135" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#665C60">Inflation-adjusted growth in median gross rent, 2010–14 to 2015–19</text>
-<path d="M230 197L230 411" stroke="#DED5CA" stroke-width="1"/>
-<text x="230" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">-5%</text>
-<path d="M360 197L360 411" stroke="#665C60" stroke-width="1"/>
-<text x="360" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">0%</text>
-<path d="M490 197L490 411" stroke="#DED5CA" stroke-width="1"/>
-<text x="490" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">5%</text>
-<path d="M620 197L620 411" stroke="#DED5CA" stroke-width="1"/>
-<text x="620" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">10%</text>
-<path d="M750 197L750 411" stroke="#DED5CA" stroke-width="1"/>
-<text x="750" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">15%</text>
-<path d="M880 197L880 411" stroke="#DED5CA" stroke-width="1"/>
-<text x="880" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#665C60">20%</text>
-<path d="M45 172L84 172" stroke="#F3A58A" stroke-width="10"/>
-<text x="97" y="178" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#291D2C">Middle 50% of tracts</text>
-<circle cx="311" cy="172" r="7" fill="#AA3526"/>
-<text x="327" y="178" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#291D2C">Median</text>
-<text x="1037" y="178" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="15" fill="#AA3526">MEDIAN</text>
-<text x="42" y="225" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Brooklyn</text>
-<path d="M413.048358889435 218L838.3255679916999 218" stroke="#F3A58A" stroke-width="12"/>
-<circle cx="623.5464384202" cy="218" r="10" fill="#FBF7ED"/>
-<circle cx="623.5464384202" cy="218" r="7" fill="#AA3526"/>
-<text x="1037" y="225" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">10.14%</text>
-<text x="42" y="269" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Manhattan</text>
-<path d="M371.6219535272945 262L873.15048506085 262" stroke="#F3A58A" stroke-width="12"/>
-<circle cx="622.24760501368" cy="262" r="10" fill="#FBF7ED"/>
-<circle cx="622.24760501368" cy="262" r="7" fill="#AA3526"/>
-<text x="1037" y="269" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">10.09%</text>
-<text x="42" y="313" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Queens</text>
-<path d="M363.062697285804 306L779.729275056 306" stroke="#F3A58A" stroke-width="12"/>
-<circle cx="578.6676044324199" cy="306" r="10" fill="#FBF7ED"/>
-<circle cx="578.6676044324199" cy="306" r="7" fill="#AA3526"/>
-<text x="1037" y="313" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">8.41%</text>
-<text x="42" y="357" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Bronx</text>
-<path d="M340.594780228244 350L674.8245255584 350" stroke="#F3A58A" stroke-width="12"/>
-<circle cx="498.43536764694" cy="350" r="10" fill="#FBF7ED"/>
-<circle cx="498.43536764694" cy="350" r="7" fill="#AA3526"/>
-<text x="1037" y="357" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">5.32%</text>
-<text x="42" y="401" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Staten Island</text>
-<path d="M219.358878546245 394L797.04033444045 394" stroke="#F3A58A" stroke-width="12"/>
-<circle cx="415.01017778815003" cy="394" r="10" fill="#FBF7ED"/>
-<circle cx="415.01017778815003" cy="394" r="7" fill="#AA3526"/>
-<text x="1037" y="401" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">2.12%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img"><title>Real Rent Growth by Borough</title>
+<rect x="0" y="0" width="1080" height="440" fill="#FFFFFF"/>
+<text x="540" y="51" text-anchor="middle" font-family="Times New Roman,Liberation Serif,serif" font-weight="700" font-size="30" fill="#16191C">Figure 1. Real Rent Growth by Borough</text>
+<text x="540" y="90" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#49535D">Change in inflation-adjusted median gross rent between 2010–14 and 2015–19</text>
+<g transform="translate(0,-35)">
+<path d="M230 197L230 411" stroke="#DDE2E6" stroke-width="1"/>
+<text x="230" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">-5%</text>
+<path d="M360 197L360 411" stroke="#49535D" stroke-width="1"/>
+<text x="360" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">0%</text>
+<path d="M490 197L490 411" stroke="#DDE2E6" stroke-width="1"/>
+<text x="490" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">5%</text>
+<path d="M620 197L620 411" stroke="#DDE2E6" stroke-width="1"/>
+<text x="620" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">10%</text>
+<path d="M750 197L750 411" stroke="#DDE2E6" stroke-width="1"/>
+<text x="750" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">15%</text>
+<path d="M880 197L880 411" stroke="#DDE2E6" stroke-width="1"/>
+<text x="880" y="439" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="17" fill="#49535D">20%</text>
+<path d="M45 172L84 172" stroke="#B9C5CE" stroke-width="6"/>
+<text x="97" y="178" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#16191C">Interquartile range</text>
+<circle cx="311" cy="172" r="7" fill="#284761"/>
+<text x="327" y="178" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#16191C">Median</text>
+<text x="1037" y="178" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="15" fill="#284761">Median (%)</text>
+<text x="42" y="225" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#16191C">Brooklyn</text>
+<path d="M413.048358889435 218L838.3255679916999 218" stroke="#B9C5CE" stroke-width="6"/>
+<circle cx="623.5464384202" cy="218" r="10" fill="#FFFFFF"/>
+<circle cx="623.5464384202" cy="218" r="7" fill="#284761"/>
+<text x="1037" y="225" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#284761">10.14%</text>
+<text x="42" y="269" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#16191C">Manhattan</text>
+<path d="M371.6219535272945 262L873.15048506085 262" stroke="#B9C5CE" stroke-width="6"/>
+<circle cx="622.24760501368" cy="262" r="10" fill="#FFFFFF"/>
+<circle cx="622.24760501368" cy="262" r="7" fill="#284761"/>
+<text x="1037" y="269" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#284761">10.09%</text>
+<text x="42" y="313" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#16191C">Queens</text>
+<path d="M363.062697285804 306L779.729275056 306" stroke="#B9C5CE" stroke-width="6"/>
+<circle cx="578.6676044324199" cy="306" r="10" fill="#FFFFFF"/>
+<circle cx="578.6676044324199" cy="306" r="7" fill="#284761"/>
+<text x="1037" y="313" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#284761">8.41%</text>
+<text x="42" y="357" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#16191C">Bronx</text>
+<path d="M340.594780228244 350L674.8245255584 350" stroke="#B9C5CE" stroke-width="6"/>
+<circle cx="498.43536764694" cy="350" r="10" fill="#FFFFFF"/>
+<circle cx="498.43536764694" cy="350" r="7" fill="#284761"/>
+<text x="1037" y="357" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#284761">5.32%</text>
+<text x="42" y="401" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#16191C">Staten Island</text>
+<path d="M219.358878546245 394L797.04033444045 394" stroke="#B9C5CE" stroke-width="6"/>
+<circle cx="415.01017778815003" cy="394" r="10" fill="#FFFFFF"/>
+<circle cx="415.01017778815003" cy="394" r="7" fill="#284761"/>
+<text x="1037" y="401" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#284761">2.12%</text>
+</g>
 </svg>
