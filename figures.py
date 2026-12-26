@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import pandas as pd
+import cairosvg
 
 root = Path(__file__).resolve().parent
 out = root / "figures"
@@ -33,7 +34,8 @@ def begin(h,title,bg=paper):
     rect(0,0,1080,h,bg)
 
 def finish(name):
-    (out/f"{name}.svg").write_text("\n".join(parts+["</svg>"]),encoding="utf8")
+    svg = "\n".join(parts+["</svg>"]).encode("utf8")
+    cairosvg.svg2png(bytestring=svg,write_to=str(out/f"{name}-white.png"),output_width=2160,background_color="white")
 
 def header(number,title,sub,h=474):
     begin(h,title)

@@ -1,49 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" role="img"><title>Residential Mobility by Real Rent Growth Quintile</title>
-<rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
-<text x="540" y="51" text-anchor="middle" font-family="Times New Roman,Liberation Serif,serif" font-weight="700" font-size="30" fill="#16191C">Figure 2. Residential Mobility by Real Rent Growth Quintile</text>
-<text x="540" y="90" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#49535D">Mean share of residents who moved within the previous year (%)</text>
-<rect x="370" y="117" width="29" height="16" fill="#B9C5CE"/>
-<text x="411" y="132" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">2010–2014</text>
-<rect x="560" y="117" width="29" height="16" fill="#284761"/>
-<text x="601" y="132" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">2015–2019</text>
-<path d="M85 425L1025 425" stroke="#16191C" stroke-width="1"/>
-<text x="67" y="431" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">0</text>
-<path d="M85 383L1025 383" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="389" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">2</text>
-<path d="M85 341L1025 341" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="347" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">4</text>
-<path d="M85 299L1025 299" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="305" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">6</text>
-<path d="M85 257L1025 257" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="263" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">8</text>
-<path d="M85 215L1025 215" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="221" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">10</text>
-<path d="M85 173L1025 173" stroke="#DDE2E6" stroke-width="1"/>
-<text x="67" y="179" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#49535D">12</text>
-<rect x="115" y="242.22806545092422" width="60" height="182.77193454907578" fill="#B9C5CE"/>
-<text x="145" y="232.22806545092422" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">8.70</text>
-<rect x="183" y="268.7097940029348" width="60" height="156.2902059970652" fill="#284761"/>
-<text x="213" y="258.7097940029348" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">7.44</text>
-<text x="179" y="459" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Q1 (lowest)</text>
-<rect x="303" y="223.61825400514567" width="60" height="201.38174599485433" fill="#B9C5CE"/>
-<text x="333" y="213.61825400514567" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">9.59</text>
-<rect x="371" y="247.67608341895104" width="60" height="177.32391658104896" fill="#284761"/>
-<text x="401" y="237.67608341895104" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">8.44</text>
-<text x="367" y="459" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Q2</text>
-<rect x="491" y="204.25637091334775" width="60" height="220.74362908665225" fill="#B9C5CE"/>
-<text x="521" y="194.25637091334775" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">10.51</text>
-<rect x="559" y="229.55644778253887" width="60" height="195.44355221746113" fill="#284761"/>
-<text x="589" y="219.55644778253887" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">9.31</text>
-<text x="555" y="459" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Q3</text>
-<rect x="679" y="212.34311306318276" width="60" height="212.65688693681724" fill="#B9C5CE"/>
-<text x="709" y="202.34311306318276" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">10.13</text>
-<rect x="747" y="227.77760550537454" width="60" height="197.22239449462546" fill="#284761"/>
-<text x="777" y="217.77760550537454" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">9.39</text>
-<text x="743" y="459" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Q4</text>
-<rect x="867" y="210.58612681576625" width="60" height="214.41387318423375" fill="#B9C5CE"/>
-<text x="897" y="200.58612681576625" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">10.21</text>
-<rect x="935" y="212.94498947634605" width="60" height="212.05501052365395" fill="#284761"/>
-<text x="965" y="202.94498947634605" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#16191C">10.10</text>
-<text x="931" y="459" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Q5 (highest)</text>
-<text x="555" y="500" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#16191C">Real rent growth quintile</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img"><title>Mobility fell least where rents rose fastest</title>
+<rect x="0" y="0" width="1080" height="490" fill="#FBF7ED"/>
+<text x="42" y="42" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="16" fill="#AA3526">FIG. 02     /     NEW YORK CITY</text>
+<path d="M337 36L1038 36" stroke="#DED5CA" stroke-width="1"/>
+<text x="40" y="97" text-anchor="start" font-family="Georgia,DejaVu Serif,serif" font-weight="400" font-size="36" fill="#291D2C">Mobility fell least where rents rose fastest</text>
+<text x="42" y="135" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="20" fill="#665C60">Mean share of residents who moved in the past year, by real rent growth quintile</text>
+<circle cx="53" cy="175" r="7" fill="#665C60"/>
+<text x="70" y="181" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#291D2C">2010–14</text>
+<circle cx="197" cy="175" r="7" fill="#AA3526"/>
+<text x="214" y="181" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="19" fill="#291D2C">2015–19</text>
+<text x="1037" y="181" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="16" fill="#AA3526">CHANGE (PP)</text>
+<path d="M239 204L239 426" stroke="#DED5CA" stroke-width="1"/>
+<text x="239" y="455" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#665C60">7%</text>
+<path d="M394 204L394 426" stroke="#DED5CA" stroke-width="1"/>
+<text x="394" y="455" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#665C60">8%</text>
+<path d="M549 204L549 426" stroke="#DED5CA" stroke-width="1"/>
+<text x="549" y="455" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#665C60">9%</text>
+<path d="M704 204L704 426" stroke="#DED5CA" stroke-width="1"/>
+<text x="704" y="455" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#665C60">10%</text>
+<path d="M859 204L859 426" stroke="#DED5CA" stroke-width="1"/>
+<text x="859" y="455" text-anchor="middle" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="18" fill="#665C60">11%</text>
+<text x="42" y="228" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Lowest fifth</text>
+<path d="M307.5705680735766 221L503.03094548127365 221" stroke="#BAA79F" stroke-width="4"/>
+<circle cx="503.03094548127365" cy="221" r="7" fill="#665C60"/>
+<text x="517.0309454812736" y="227" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#665C60">8.70</text>
+<circle cx="307.5705680735766" cy="221" r="7" fill="#AA3526"/>
+<text x="293.5705680735766" y="227" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#AA3526">7.44</text>
+<text x="1037" y="228" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">-1.26</text>
+<text x="42" y="275" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Second</text>
+<path d="M462.81938428869466 268L640.3890775810676 268" stroke="#BAA79F" stroke-width="4"/>
+<circle cx="640.3890775810676" cy="268" r="7" fill="#665C60"/>
+<text x="654.3890775810676" y="274" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#665C60">9.59</text>
+<circle cx="462.81938428869466" cy="268" r="7" fill="#AA3526"/>
+<text x="448.81938428869466" y="274" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#AA3526">8.44</text>
+<text x="1037" y="275" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">-1.15</text>
+<text x="42" y="322" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Middle</text>
+<path d="M596.5595520812607 315L783.2982146871952 315" stroke="#BAA79F" stroke-width="4"/>
+<circle cx="783.2982146871952" cy="315" r="7" fill="#665C60"/>
+<text x="797.2982146871952" y="321" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#665C60">10.51</text>
+<circle cx="596.5595520812607" cy="315" r="7" fill="#AA3526"/>
+<text x="582.5595520812607" y="321" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#AA3526">9.31</text>
+<text x="1037" y="322" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">-1.20</text>
+<text x="42" y="369" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Fourth</text>
+<path d="M609.6891022222355 362L723.6103559622225 362" stroke="#BAA79F" stroke-width="4"/>
+<circle cx="723.6103559622225" cy="362" r="7" fill="#665C60"/>
+<text x="737.6103559622225" y="368" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#665C60">10.13</text>
+<circle cx="609.6891022222355" cy="362" r="7" fill="#AA3526"/>
+<text x="595.6891022222355" y="368" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#AA3526">9.39</text>
+<text x="1037" y="369" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">-0.73</text>
+<text x="42" y="416" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="400" font-size="21" fill="#291D2C">Highest fifth</text>
+<path d="M719.1679348174459 409L736.578587788392 409" stroke="#BAA79F" stroke-width="4"/>
+<circle cx="736.578587788392" cy="409" r="7" fill="#665C60"/>
+<text x="750.578587788392" y="415" text-anchor="start" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#665C60">10.21</text>
+<circle cx="719.1679348174459" cy="409" r="7" fill="#AA3526"/>
+<text x="705.1679348174459" y="415" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="17" fill="#AA3526">10.10</text>
+<text x="1037" y="416" text-anchor="end" font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="21" fill="#AA3526">-0.11</text>
 </svg>

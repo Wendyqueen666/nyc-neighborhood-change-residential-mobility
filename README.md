@@ -7,17 +7,17 @@ Across 1,934 New York City census tracts, a 10-percentage-point difference in re
 
 The American Community Survey tells us where recent movers live. It cannot tell us which former residents left because they could no longer afford their homes.
 
-![Median real rent growth and the middle half of tracts in each borough](figures/boroughs.svg)
+![Median real rent growth and the middle half of tracts in each borough](figures/boroughs-white.png)
 
 **Brooklyn and Manhattan were nearly tied.** Their median tracts recorded roughly 10% real rent growth, compared with 8.58% across the city sample. Staten Island had the lowest median, but the middle half of its tracts ranged from a 5.41% drop to a 16.81% increase.
 
-![Mobility in both survey periods, grouping tracts by growth in inflation-adjusted rent](figures/quintiles.svg)
+![Mobility in both survey periods, grouping tracts by growth in inflation-adjusted rent](figures/quintiles-white.png)
 
 **The gap widened.** The highest and lowest fifths started 1.51 percentage points apart. By 2015–19, the gap was 2.66 points. The lowest fifth saw a 1.26-point decline in mobility, while the highest fifth saw a decline of just 0.11 points.
 
 Each tract stays in the same group for both periods. The chart gives every tract equal weight. PP denotes percentage points.
 
-![Regression estimates for a ten-point difference in real rent growth, with 95 percent confidence intervals](figures/robustness.svg)
+![Regression estimates for a ten-point difference in real rent growth, with 95 percent confidence intervals](figures/robustness-white.png)
 
 **How much of the association remains after adjustment?** Compare two otherwise similar tracts in the same borough where real rents rose by 15% and 5%. The model predicts a **0.16 percentage point** higher mobility rate in the first tract. This comparison holds baseline mobility and other measured characteristics constant. It does not establish that higher rents caused more moves.
 
@@ -69,10 +69,10 @@ The HC3 standard errors allow unequal error variance across tracts. They do not 
 
 The full model uses 1,934 tracts. Trimming excludes observations outside the 1st–99th percentile range on any of housing growth, real income growth or real rent growth, retaining 1,822 tracts. The weighted model uses all 1,934 tracts and weights each by baseline population.
 
-Run these commands from the repository root with Python 3 to regenerate the six regression tables and three SVGs from the cleaned extract.
+Run these commands from the repository root with Python 3 to regenerate the six regression tables and three PNGs from the cleaned extract.
 
 ```bash
-python -m pip install numpy pandas scipy
+python -m pip install numpy pandas scipy cairosvg
 python analysis.py
 python figures.py
 ```
