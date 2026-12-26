@@ -1,8 +1,9 @@
-![Neighborhood Change, Rising Rents, and Residential Mobility — Evidence from New York City, 2010–2019](figures/cover.svg)
+# Neighborhood Change, Rising Rents, and Residential Mobility
+**Evidence from New York City, 2010–2019**
+
+Across 1,934 New York City census tracts, a 10-percentage-point difference in real rent growth was associated with a 0.16-percentage-point difference in residential mobility after adjustment. Tracts with faster rent growth had higher mobility in 2015–19, even though average mobility declined in all five rent-growth groups.
 
 [Tract data](tracts.csv)　·　[Regression tables](all_urban_change_models.csv)　·　[Analysis code](analysis.py)　·　[Figure code](figures.py)
-
-**Did more people move in neighborhoods where rents rose fastest?** The answer depends on the comparison. In 2015–19, those neighborhoods had a higher share of recent movers. Yet compared with 2010–14, their average mobility rate had edged down.
 
 The American Community Survey tells us where recent movers live. It cannot tell us which former residents left because they could no longer afford their homes.
 
@@ -68,7 +69,7 @@ The HC3 standard errors allow unequal error variance across tracts. They do not 
 
 The full model uses 1,934 tracts. Trimming excludes observations outside the 1st–99th percentile range on any of housing growth, real income growth or real rent growth, retaining 1,822 tracts. The weighted model uses all 1,934 tracts and weights each by baseline population.
 
-Run these commands from the repository root with Python 3 to regenerate the six regression tables and four SVGs from the cleaned extract.
+Run these commands from the repository root with Python 3 to regenerate the six regression tables and three SVGs from the cleaned extract.
 
 ```bash
 python -m pip install numpy pandas scipy

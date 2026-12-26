@@ -9,7 +9,7 @@ out.mkdir(exist_ok=True)
 d = pd.read_csv(root / "tracts.csv")
 m = pd.read_csv(root / "all_urban_change_models.csv")
 ink, red, paper, muted, rule = "#291D2C", "#AA3526", "#FBF7ED", "#665C60", "#DED5CA"
-gold, peach = "#FFB458", "#F3A58A"
+peach = "#F3A58A"
 serif = "Georgia,DejaVu Serif,serif"
 sans = "Arial,Liberation Sans,sans-serif"
 parts = []
@@ -34,46 +34,6 @@ def begin(h,title,bg=paper):
 
 def finish(name):
     (out/f"{name}.svg").write_text("\n".join(parts+["</svg>"]),encoding="utf8")
-
-# Original illustration of the East River and suspension bridge.
-begin(380,"New York City | Real rents and residential mobility, 2010–2019",ink)
-dot(880,153,105,gold)
-for x,h,w in [(581,42,45),(628,77,41),(675,59,55),(735,122,32),(769,97,60),(824,151,44),(866,123,40),(905,94,35),(944,139,55),(999,90,33),(1034,173,46)]:
-    rect(x,304-h,w,h,"#965057")
-    rect(x+7,294-h,w-14,12,"#965057")
-    for k in range(x+6,x+w-4,10):
-        line(k,310-h,k,297,"#B6635A",2)
-for x,h,w in [(642,48,88),(730,115,58),(789,73,67),(856,109,53),(912,59,59),(975,125,72),(1048,84,32)]:
-    rect(x,306-h,w,h,ink)
-    for k in range(x+7,x+w-4,12):
-        for j in range(316-h,295,15):
-            if (k+j)%7<3: rect(k,j,4,7,peach)
-for x,y in [(935,115),(721,196)]:
-    for u in (0,51):rect(x+u,y,10,303-y,paper)
-    rect(x,y,61,10,paper)
-    rect(x,y+29,61,6,paper)
-    for u in (0,51): rect(x+u,y-7,10,8,paper)
-for a,b,ya,yb,sag in [(560,727,290,200,24),(727,940,200,119,59),(940,1090,119,236,21)]:
-    prev=(a,ya)
-    for j in range(1,31):
-        f=j/30
-        x=a+(b-a)*f
-        y=ya+(yb-ya)*f+4*sag*f*(1-f)
-        line(*prev,x,y,paper,2)
-        if j%2==0:line(x,y,x,284-(x-560)*.098,paper,1)
-        prev=(x,y)
-line(560,284,1080,233,paper,7)
-rect(0,303,1080,77,ink)
-for j in range(5):
-    for k in range(6):
-        x=600+k*90+(j*41+k*6)%42
-        line(x,312+j*11,x+20+(j*17+k*27)%58,312+j*11,[peach,gold,muted][(j+k)%3],2)
-text(46,54,"URBAN ECONOMICS     /     NEW YORK CITY",17,gold,sans,"start",700)
-text(43,142,"Rising rents and",59,paper,serif)
-text(43,211,"residential mobility",55,paper,serif)
-line(47,253,514,253,muted)
-text(47,297,f"2010–2019     /     {len(d):,} census tracts     /     Five boroughs",21,paper)
-finish("cover")
 
 def header(number,title,sub,h=474):
     begin(h,title)
