@@ -1,23 +1,33 @@
-# Neighborhood Change, Rising Rents, and Residential Mobility
-### Evidence from New York City · 2010–2019
+![Neighborhood Change, Rising Rents, and Residential Mobility — Evidence from New York City, 2010–2019](figures/cover.svg)
 
-**Where did rents grow fastest, and did those neighborhoods also have more recent movers?** Across 1,934 matched census tracts, a 10-percentage-point increase in real rent growth was associated with a **0.16 percentage point higher mobility rate** after adjustment. The data show where recent movers live, but cannot identify households displaced by rising rents.
+[Tract data](tracts.csv)　·　[Regression tables](all_urban_change_models.csv)　·　[Analysis code](analysis.py)　·　[Figure code](figures.py)
 
-[Tract data](tracts.csv) · [Six regression models](all_urban_change_models.csv) · [Analysis](analysis.py) · [Figure code](figures.py)
+**Did more people move in neighborhoods where rents rose fastest?** The answer depends on the comparison. In 2015–19, those neighborhoods had a higher share of recent movers. Yet compared with 2010–14, their average mobility rate had edged down.
 
-## 1. How much did rents change?
+The American Community Survey tells us where recent movers live. It cannot tell us which former residents left because they could no longer afford their homes.
 
-![Brooklyn and Manhattan had median real rent growth above 10%, compared with 2.12% in Staten Island.](figures/boroughs.svg)
+![Median real rent growth and the middle half of tracts in each borough](figures/boroughs.svg)
 
-The median tract saw **8.58%** real rent growth. The borough figures summarize the distribution of tract growth rates. Each label includes the number of retained tracts. These figures do not estimate the rent change experienced by a typical renter.
+**Brooklyn and Manhattan were nearly tied.** Their median tracts recorded roughly 10% real rent growth, compared with 8.58% across the city sample. Staten Island had the lowest median, but the middle half of its tracts ranged from a 5.41% drop to a 16.81% increase.
 
-## 2. Who lived in the faster-growing neighborhoods?
+![Mobility in both survey periods, grouping tracts by growth in inflation-adjusted rent](figures/quintiles.svg)
 
-![Average mobility rises from 7.44% in the lowest rent-growth quintile to 10.10% in the highest.](figures/quintiles.svg)
+**The gap widened.** The highest and lowest fifths started 1.51 percentage points apart. By 2015–19, the gap was 2.66 points. The lowest fifth saw a 1.26-point decline in mobility, while the highest fifth saw a decline of just 0.11 points.
 
-The gap between the highest and lowest fifths was **2.66 percentage points**. This comparison mixes neighborhoods with different starting rents, incomes, tenure patterns and populations. It also compares groups, whereas the regression below uses a fixed 10-point difference in growth.
+Each tract stays in the same group for both periods. The chart gives every tract equal weight. PP denotes percentage points.
 
-The first regression asks which changes accompanied rising rents. All six indicators enter together. The table scales each estimate to a ten-point difference in the corresponding indicator.
+![Regression estimates for a ten-point difference in real rent growth, with 95 percent confidence intervals](figures/robustness.svg)
+
+**How much of the association remains after adjustment?** Compare two otherwise similar tracts in the same borough where real rents rose by 15% and 5%. The model predicts a **0.16 percentage point** higher mobility rate in the first tract. This comparison holds baseline mobility and other measured characteristics constant. It does not establish that higher rents caused more moves.
+
+---
+
+## Research notes
+
+<details>
+<summary><strong>Which neighborhood changes tracked rent growth?</strong></summary>
+
+Each row shows the estimated difference in real rent growth for a ten-point increase in one indicator, holding the other variables fixed.
 
 | Neighborhood change | Difference in real rent growth (pp) | 95% interval | p |
 |---|---:|---:|---:|
@@ -30,19 +40,12 @@ The first regression asks which changes accompanied rising rents. All six indica
 
 For example, a tract where the college-educated share rose by 12 points instead of 2 had **2.39 points higher predicted rent growth**, holding the remaining covariates fixed. Changes in housing stock and vacancy had wider intervals spanning zero.
 
-## 3. How sensitive is the mobility estimate?
+</details>
 
-![All three adjusted mobility estimates are positive, ranging from 0.155 to 0.187 percentage points.](figures/robustness.svg)
+<details>
+<summary><strong>Data sources, sample selection and model specifications</strong></summary>
 
-| Specification | Tracts | Mobility difference (pp) | 95% interval | p |
-|---|---:|---:|---:|---:|
-| Equal weight per tract | 1,934 | 0.160 | 0.090–0.231 | <0.001 |
-| Trimmed tails | 1,822 | 0.187 | 0.047–0.328 | 0.009 |
-| Baseline population weights | 1,934 | 0.155 | 0.069–0.241 | <0.001 |
-
-Trimming removes tracts outside the 1st–99th percentile range on any of housing stock growth, real rent growth or real income growth. The direction persists, although trimming reduces precision.
-
-## Data and estimation
+The matched sample includes 706 tracts in Brooklyn, 617 in Queens, 325 in the Bronx, 180 in Manhattan and 106 on Staten Island.
 
 The [ACS five-year estimates](https://www.census.gov/programs-surveys/acs/data.html) cover 2010–14 and 2015–19. Matching by tract GEOID gives 3,868 tract-period records. The published extract has **one row per tract** with both periods summarized. The sample excludes censored median rents. Dollar growth uses 100 × (later median / earlier median × 236.736 / 255.657 − 1), based on national [CPI-U](https://www.bls.gov/cpi/).
 
@@ -58,12 +61,19 @@ The [ACS five-year estimates](https://www.census.gov/programs-surveys/acs/data.h
 
 The HC3 standard errors allow unequal error variance across tracts. They do not capture spatial dependence or ACS sampling uncertainty. Selective migration can change both rents and neighborhood composition. The estimates cannot establish causation.
 
-## Reproduce from the published extract
+</details>
 
-Run from the repository root with Python 3. The scripts regenerate the six model tables, combined results and three figures. The extract starts after ACS cleaning.
+<details>
+<summary><strong>Robustness checks and replication instructions</strong></summary>
+
+The full model uses 1,934 tracts. Trimming excludes observations outside the 1st–99th percentile range on any of housing growth, real income growth or real rent growth, retaining 1,822 tracts. The weighted model uses all 1,934 tracts and weights each by baseline population.
+
+Run these commands from the repository root with Python 3 to regenerate the six regression tables and four SVGs from the cleaned extract.
 
 ```bash
-python -m pip install numpy pandas scipy matplotlib
+python -m pip install numpy pandas scipy
 python analysis.py
 python figures.py
 ```
+
+</details>

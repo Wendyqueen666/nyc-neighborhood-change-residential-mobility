@@ -1,84 +1,145 @@
-"""Build the three figures from the analysis tables; run after analysis.py."""
+"""Draw standalone, accessible SVG figures from the published tract extract."""
 from pathlib import Path
-import numpy as np
+from html import escape
 import pandas as pd
-import matplotlib as mpl
-mpl.use("Agg")
-import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent
 out = root / "figures"
 out.mkdir(exist_ok=True)
-ink, teal, orange, blue = "#142F48", "#00796F", "#BF501F", "#4168AB"
-mpl.rcParams.update({"font.size":12,"text.color":ink,"axes.labelcolor":ink,
-    "xtick.color":ink,"ytick.color":ink,"svg.hashsalt":"research","svg.fonttype":"path"})
+d = pd.read_csv(root / "tracts.csv")
+m = pd.read_csv(root / "all_urban_change_models.csv")
+ink, red, paper, muted, rule = "#291D2C", "#AA3526", "#FBF7ED", "#665C60", "#DED5CA"
+gold, peach = "#FFB458", "#F3A58A"
+serif = "Georgia,DejaVu Serif,serif"
+sans = "Arial,Liberation Sans,sans-serif"
+parts = []
+add = parts.append
 
-def page(num,title,subtitle):
-    fig = plt.figure(figsize=(11,4.9), facecolor="#F8FAFC")
-    fig.text(.045,.9,section+"    /    "+num,weight="bold",size=10,color=teal)
-    fig.text(.045,.79,title,weight="bold",size=19)
-    fig.text(.045,.714,subtitle,size=12)
-    return fig
+def rect(x,y,w,h,c):
+    add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>')
 
-def style(ax,axis="x"):
-    ax.set_facecolor("none")
-    ax.spines[:].set_visible(False)
-    ax.tick_params(length=0,pad=8)
-    ax.set_axisbelow(True)
-    ax.grid(axis=axis,color="#D7E1E9")
+def line(x,y,u,v,c=rule,w=1):
+    add(f'<path d="M{x} {y}L{u} {v}" stroke="{c}" stroke-width="{w}"/>')
 
-def save(fig,name):
-    fig.savefig(out/(name+".svg"),metadata={"Date":None})
-    plt.close(fig)
+def dot(x,y,r,c):
+    add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>')
 
-def intervals(fig,labels,values,lo,hi,places,name):
-    ax=fig.add_axes([.29,.14,.53,.50])
-    style(ax)
-    ax.axvline(0,color=ink,lw=1.4,ls="--")
-    for j,(v,l,h) in enumerate(zip(values,lo,hi)):
-        color = teal if l>0 else orange if h<0 else blue
-        ax.plot([l,h],[j,j],lw=4,color=color,solid_capstyle="round")
-        ax.scatter(v,j,s=125,color=color,edgecolor="white",zorder=3)
-        ax.text(1.07,j,f"{v:+.{places}f}",transform=ax.get_yaxis_transform(),
-                va="center",weight="bold",color=color)
-    ax.set_yticks(range(len(labels)),labels)
-    ax.set_ylim(len(labels)-.5,-.5)
-    ax.locator_params(axis="x",nbins=6)
-    save(fig,name)
+def text(x,y,s,size=20,c=ink,font=sans,anchor="start",weight=400):
+    add(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{font}" font-weight="{weight}" font-size="{size}" fill="{c}">{escape(str(s))}</text>')
 
-section="NEW YORK CITY    /    ACS 2010–14 AND 2015–19"
-d=pd.read_csv(root/"tracts.csv")
-m=pd.read_csv(root/"all_urban_change_models.csv")
+def begin(h,title,bg=paper):
+    parts.clear()
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h}" viewBox="0 0 1080 {h}" role="img"><title>{escape(title)}</title>')
+    rect(0,0,1080,h,bg)
+
+def finish(name):
+    (out/f"{name}.svg").write_text("\n".join(parts+["</svg>"]),encoding="utf8")
+
+# Original illustration of the East River and suspension bridge.
+begin(380,"New York City | Real rents and residential mobility, 2010–2019",ink)
+dot(880,153,105,gold)
+for x,h,w in [(581,42,45),(628,77,41),(675,59,55),(735,122,32),(769,97,60),(824,151,44),(866,123,40),(905,94,35),(944,139,55),(999,90,33),(1034,173,46)]:
+    rect(x,304-h,w,h,"#965057")
+    rect(x+7,294-h,w-14,12,"#965057")
+    for k in range(x+6,x+w-4,10):
+        line(k,310-h,k,297,"#B6635A",2)
+for x,h,w in [(642,48,88),(730,115,58),(789,73,67),(856,109,53),(912,59,59),(975,125,72),(1048,84,32)]:
+    rect(x,306-h,w,h,ink)
+    for k in range(x+7,x+w-4,12):
+        for j in range(316-h,295,15):
+            if (k+j)%7<3: rect(k,j,4,7,peach)
+for x,y in [(935,115),(721,196)]:
+    for u in (0,51):rect(x+u,y,10,303-y,paper)
+    rect(x,y,61,10,paper)
+    rect(x,y+29,61,6,paper)
+    for u in (0,51): rect(x+u,y-7,10,8,paper)
+for a,b,ya,yb,sag in [(560,727,290,200,24),(727,940,200,119,59),(940,1090,119,236,21)]:
+    prev=(a,ya)
+    for j in range(1,31):
+        f=j/30
+        x=a+(b-a)*f
+        y=ya+(yb-ya)*f+4*sag*f*(1-f)
+        line(*prev,x,y,paper,2)
+        if j%2==0:line(x,y,x,284-(x-560)*.098,paper,1)
+        prev=(x,y)
+line(560,284,1080,233,paper,7)
+rect(0,303,1080,77,ink)
+for j in range(5):
+    for k in range(6):
+        x=600+k*90+(j*41+k*6)%42
+        line(x,312+j*11,x+20+(j*17+k*27)%58,312+j*11,[peach,gold,muted][(j+k)%3],2)
+text(46,54,"URBAN ECONOMICS     /     NEW YORK CITY",17,gold,sans,"start",700)
+text(43,142,"Rising rents and",59,paper,serif)
+text(43,211,"residential mobility",55,paper,serif)
+line(47,253,514,253,muted)
+text(47,297,f"2010–2019     /     {len(d):,} census tracts     /     Five boroughs",21,paper)
+finish("cover")
+
+def header(number,title,sub,h=474):
+    begin(h,title)
+    text(42,42,f"FIG. 0{number}     /     NEW YORK CITY",16,red,sans,"start",700)
+    line(337,36,1038,36)
+    text(40,97,title,36,ink,serif)
+    text(42,135,sub,20,muted)
+
+header(1,"Rent growth varied widely within boroughs",
+       "Inflation-adjusted growth in median gross rent, 2010–14 to 2015–19")
 names={5:"Bronx",47:"Brooklyn",61:"Manhattan",81:"Queens",85:"Staten Island"}
-b=d.groupby(d.county.map(names)).real_rent_growth.agg(["median","size"]).sort_values("median")
-fig=page("01","Typical rent growth varied across boroughs",
-         "Median real rent growth across sampled tracts  •  Each tract counts equally")
-ax=fig.add_axes([.29,.14,.62,.50])
-style(ax)
-ax.barh(b.index,b["median"],height=.52,color=teal)
-for j,v in enumerate(b["median"]):
-    ax.text(v+.18,j,f"{v:.2f}%",va="center",weight="bold")
-ax.set_yticks(range(5),[f"{k}  ({n})" for k,n in b["size"].items()])
-ax.set_xlim(0,12)
-ax.xaxis.set_major_formatter(mpl.ticker.PercentFormatter(100,0))
-save(fig,"boroughs")
+b=d.groupby(d.county.map(names)).real_rent_growth.quantile([.25,.5,.75]).unstack().sort_values(.5,ascending=False)
+X=lambda v: 360+v*26
+for v in range(-5,21,5):
+    line(X(v),197,X(v),411,muted if v==0 else rule)
+    text(X(v),439,f"{v}%",17,muted,sans,"middle")
+line(45,172,84,172,peach,10)
+text(97,178,"Middle 50% of tracts",18)
+dot(311,172,7,red)
+text(327,178,"Median",18)
+text(1037,178,"MEDIAN",15,red,sans,"end",700)
+for i,(name,(lo,mid,hi)) in enumerate(b.iterrows()):
+    y=218+i*44
+    text(42,y+7,name,21)
+    line(X(lo),y,X(hi),y,peach,12)
+    dot(X(mid),y,10,paper)
+    dot(X(mid),y,7,red)
+    text(1037,y+7,f"{mid:.2f}%",21,red,sans,"end",700)
+finish("boroughs")
 
-q=d.groupby(pd.qcut(d.real_rent_growth,5,labels=False)).mobility.mean()
-fig=page("02","Mobility was higher in tracts with faster rent growth",
-         "Mean share of residents who moved in the past year  •  Unadjusted tract averages")
-ax=fig.add_axes([.11,.18,.84,.46])
-style(ax,"y")
-ax.bar(range(5),q,width=.60,color=[blue]*4+[teal])
-for j,v in enumerate(q):
-    ax.text(j,v+.26,f"{v:.2f}%",ha="center",weight="bold")
-ax.set_xticks(range(5),["Lowest 20%","Q2","Q3","Q4","Highest 20%"])
-ax.set_ylim(0,12)
-ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(100,0))
-fig.text(.53,.038,"Real rent growth quintile",ha="center",size=11)
-save(fig,"quintiles")
+header(2,"Mobility fell least where rents rose fastest",
+       "Mean share of residents who moved in the past year, by real rent growth quintile",490)
+q=d.groupby(pd.qcut(d.real_rent_growth,5,labels=False))[["baseline_mobility","mobility"]].mean()
+for i,(c,t) in enumerate([(muted,"2010–14"),(red,"2015–19")]):
+    dot(53+144*i,175,7,c)
+    text(70+144*i,181,t,19)
+text(1037,181,"CHANGE (PP)",16,red,sans,"end",700)
+X=lambda v:239+(v-7)*155
+for v in range(7,12):
+    line(X(v),204,X(v),426)
+    text(X(v),455,f"{v}%",18,muted,sans,"middle")
+for i,(a,b) in enumerate(q.values):
+    y=221+47*i
+    text(42,y+7,["Lowest fifth","Second","Middle","Fourth","Highest fifth"][i],21)
+    line(X(b),y,X(a),y,"#BAA79F",4)
+    for x,c,offset,anchor in [(a,muted,14,"start"),(b,red,-14,"end")]:
+        dot(X(x),y,7,c)
+        text(X(x)+offset,y+6,f"{x:.2f}",17,c,sans,anchor,700)
+    text(1037,y+7,f"{b-a:+.2f}",21,red,sans,"end",700)
+finish("quintiles")
 
+header(3,"The association holds across three models",
+       "Mobility difference per 10 percentage points of real rent growth, with 95% confidence intervals",405)
 s=m[(m.term=="real_rent_growth") & m.model.str.startswith("mobility_")]
-fig=page("03","The adjusted association persists across three models",
-         "Mobility in percentage points per 10-point increase in rent growth  •  95% HC3 intervals")
-intervals(fig,["Full sample","Trimmed sample","Population weighted"],
-          s.coefficient*10,s.CI_lower*10,s.CI_upper*10,3,"robustness")
+X=lambda v: 315+v*1420
+for v in [0,.1,.2,.3]:
+    line(X(v),190,X(v),340,muted if v==0 else rule)
+    text(X(v),369,f"{v:.1f}",18,muted,sans,"middle")
+for x,t in [(42,"MODEL"),(315,"MOBILITY (PP)"),(844,"ESTIMATE  [95% CI]")]:
+    text(x,177,t,16,red,sans,"start",700)
+for i,r in enumerate(s.itertuples()):
+    y=219+51*i
+    text(42,y+7,["Full sample","Trimmed sample","Population weighted"][i],20)
+    lo,v,hi=r.CI_lower*10,r.coefficient*10,r.CI_upper*10
+    line(X(lo),y,X(hi),y,red,3)
+    for x in [lo,hi]:line(X(x),y-7,X(x),y+7,red,2)
+    dot(X(v),y,9,red)
+    text(1037,y+7,f"{v:.3f}  [{lo:.3f}, {hi:.3f}]",19,ink,sans,"end",700)
+finish("robustness")
