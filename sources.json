@@ -1,0 +1,8 @@
+{
+  "pt.csv": "https://data.london.gov.uk/download/24rz6/77d9b319-931e-4090-bf8e-f578938bd352/LSOA2011%20AvPTAI2015.csv",
+  "gis.zip": "https://data.london.gov.uk/download/20od9/9ba8c833-6370-4b11-abdc-314aa020d5e0/statistical-gis-boundaries-london.zip",
+  "prices.csv": "https://data.london.gov.uk/download/2jkxd/9a92fbaf-c04e-498a-9f8c-6c85f280817e/land-registry-house-prices-LSOA.csv",
+  "ratio.xlsx": "https://data.london.gov.uk/download/2z04n/122ea18a-cb44-466e-a314-e0c62a32529e/ratio-house-price-earnings-residence-based.xlsx",
+  "prod.xls": "https://www.ons.gov.uk/file?uri=/economy/economicoutputandproductivity/productivitymeasures/datasets/industrybyregionlabourproductivity/1998to2019/indbyreg.xls",
+  "ny.geojson": "https://data.cityofnewyork.us/resource/bmjq-373p.geojson?%24limit=3000"
+}
