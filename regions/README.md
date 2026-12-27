@@ -1,9 +1,13 @@
 # Industrial specialisation, employment growth and regional productivity in the UK
+
+[Open all 19 figures individually](../FIGURES.md)
 **Independent quantitative project · 1998–2019 · 12 ITL1 regions · 16 industry groups**
 
 If each industry had grown at its national rate from 2009 to 2019, London would have gained about 669,000 jobs. Its observed gain was 1.09 million. The difference represents **9.12 percentage points of starting employment**. In the North East, actual growth fell 10.69 points below the same industry-based benchmark.
 
-![Shift-share employment growth gaps by region](shift.png)
+![Shift-share employment growth gaps by region](./shift.png)
+
+[Open full-size PNG](https://raw.githubusercontent.com/Wendyqueen666/nyc-neighborhood-change-residential-mobility/planning-research/regions/shift.png)
 
 ## How the benchmark works
 
@@ -13,7 +17,9 @@ For each region, multiply each sector’s 2009 jobs by that sector’s UK employ
 
 For each of 4,224 region–industry–year cells, the location quotient (LQ) divides the sector’s regional job share by its UK share. Values above one denote above-average specialisation. Aggregate service totals are excluded to prevent double counting.
 
-![Employment and output per hour regression intervals](growth.png)
+![Employment and output per hour regression intervals](./growth.png)
+
+[Open full-size PNG](https://raw.githubusercontent.com/Wendyqueen666/nyc-neighborhood-change-residential-mobility/planning-research/regions/growth.png)
 
 We regress annualised log changes in jobs or real output per hour on log initial LQ, controlling for separate region, industry and year effects. For a 10% higher LQ the reported difference is the coefficient multiplied by ln(1.1). The one-year models use 4,032 observations, the three-year models 3,648.
 

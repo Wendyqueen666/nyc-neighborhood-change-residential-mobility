@@ -1,4 +1,6 @@
 # Urban planning and regional economics
+
+[Open all 19 figures individually](FIGURES.md)
 Three studies examine how the geographic unit of analysis changes what we can conclude from public data.
 
 | Research question | Evidence | Results |
